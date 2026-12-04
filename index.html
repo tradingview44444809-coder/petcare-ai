@@ -2,16 +2,536 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PetCare AI</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087e72">
+<title>PetCare AI</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f7f6;
+    color: #203331;
+    padding-bottom: 85px;
+}
+
+header {
+    background: #087e72;
+    color: white;
+    padding: 25px 20px 30px;
+    border-radius: 0 0 25px 25px;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.welcome {
+    margin-top: 25px;
+}
+
+.welcome h1 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    font-size: 14px;
+    opacity: .9;
+}
+
+.container {
+    padding: 20px;
+    max-width: 650px;
+    margin: auto;
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 22px 0 14px;
+}
+
+.section-title h2 {
+    font-size: 19px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+}
+
+.add-button {
+    background: #087e72;
+    color: white;
+    padding: 11px 15px;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.stat-card {
+    background: white;
+    padding: 17px;
+    border-radius: 16px;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+.stat-card span {
+    font-size: 25px;
+}
+
+.stat-card h3 {
+    font-size: 23px;
+    margin: 8px 0 4px;
+    color: #087e72;
+}
+
+.stat-card p {
+    color: #74817f;
+    font-size: 13px;
+}
+
+.pet-card, .info-card {
+    background: white;
+    border-radius: 16px;
+    padding: 17px;
+    margin-bottom: 12px;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+.pet-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.pet-avatar {
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    background: #e1f4ef;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+}
+
+.pet-details {
+    flex: 1;
+}
+
+.pet-details h3 {
+    margin-bottom: 5px;
+}
+
+.pet-details p, .info-card p {
+    font-size: 13px;
+    color: #74817f;
+    line-height: 1.6;
+}
+
+.info-card h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.empty {
+    background: white;
+    padding: 22px;
+    text-align: center;
+    border-radius: 15px;
+    color: #74817f;
+    font-size: 14px;
+}
+
+nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 4px;
+    box-shadow: 0 -3px 15px #0000000d;
+}
+
+nav button {
+    background: none;
+    color: #71807d;
+    font-size: 11px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+nav button span {
+    font-size: 21px;
+}
+
+nav button.active {
+    color: #087e72;
+    font-weight: bold;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+form {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+}
+
+form input, form select {
+    width: 100%;
+    padding: 13px;
+    margin: 9px 0 15px;
+    border: 1px solid #dce5e2;
+    border-radius: 10px;
+    font-size: 15px;
+    background: white;
+}
+
+form label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+form button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    background: #087e72;
+    color: white;
+    font-weight: bold;
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    text-align: center;
+    color: #9aa5a2;
+    font-size: 11px;
+    padding: 25px;
+}
+
+</style>
 </head>
+
 <body>
 
-    <h1>PetCare AI 🐾</h1>
+<header>
+    <div class="top">
+        <div class="logo">🐾 PetCare AI</div>
+        <div>💚</div>
+    </div>
 
-    <p>Seu aplicativo para cuidar melhor da saúde do seu animal.</p>
+    <div class="welcome">
+        <h1>Olá, seja bem-vindo!</h1>
+        <p>Cuide melhor de quem faz parte da sua família.</p>
+    </div>
+</header>
+
+<main class="container">
+
+    <section id="inicio" class="page active">
+
+        <div class="stats">
+            <div class="stat-card">
+                <span>🐶</span>
+                <h3 id="totalPets">0</h3>
+                <p>Meus animais</p>
+            </div>
+
+            <div class="stat-card">
+                <span>💉</span>
+                <h3 id="totalVaccines">0</h3>
+                <p>Vacinas cadastradas</p>
+            </div>
+        </div>
+
+        <div class="section-title">
+            <h2>Meus animais</h2>
+            <button class="add-button" onclick="showPage('animais')">
+                + Adicionar
+            </button>
+        </div>
+
+        <div id="homePets"></div>
+
+        <div class="section-title">
+            <h2>Próximos cuidados</h2>
+        </div>
+
+        <div class="info-card">
+            <h3>📅 Organização da saúde</h3>
+            <p>Cadastre seus animais e acompanhe suas vacinas e consultas veterinárias em um só lugar.</p>
+        </div>
+
+        <div class="info-card">
+            <h3>🤖 Assistente PetCare AI</h3>
+            <p>Em breve, você poderá conversar com nosso assistente inteligente sobre os cuidados com seu animal.</p>
+        </div>
+
+    </section>
+
+    <section id="animais" class="page">
+
+        <div class="section-title">
+            <h2>Cadastro de animais</h2>
+        </div>
+
+        <form id="petForm">
+
+            <label>Nome do animal</label>
+            <input id="petName" type="text" placeholder="Ex.: Max" required>
+
+            <label>Espécie</label>
+            <select id="petType" required>
+                <option value="">Selecione</option>
+                <option value="Cachorro">Cachorro</option>
+                <option value="Gato">Gato</option>
+                <option value="Outro">Outro</option>
+            </select>
+
+            <label>Raça</label>
+            <input id="petBreed" type="text" placeholder="Ex.: Labrador">
+
+            <label>Data de nascimento</label>
+            <input id="petBirth" type="date">
+
+            <label>Peso (kg)</label>
+            <input id="petWeight" type="number" step="0.1" placeholder="Ex.: 8.5">
+
+            <button type="submit">Salvar animal</button>
+        </form>
+
+        <div class="section-title">
+            <h2>Animais cadastrados</h2>
+        </div>
+
+        <div id="petList"></div>
+
+    </section>
+
+    <section id="vacinas" class="page">
+
+        <div class="section-title">
+            <h2>Vacinação</h2>
+        </div>
+
+        <div class="info-card">
+            <h3>💉 Controle de vacinas</h3>
+            <p>Organize as vacinas de cada animal e acompanhe as datas de aplicação e reforço.</p>
+        </div>
+
+        <div class="empty">
+            O cadastro de vacinas será nossa próxima funcionalidade.
+        </div>
+
+    </section>
+
+    <section id="consultas" class="page">
+
+        <div class="section-title">
+            <h2>Consultas veterinárias</h2>
+        </div>
+
+        <div class="info-card">
+            <h3>🩺 Histórico veterinário</h3>
+            <p>Em breve, você poderá registrar consultas, tratamentos e compromissos veterinários.</p>
+        </div>
+
+        <div class="empty">
+            Nenhuma consulta cadastrada.
+        </div>
+
+    </section>
+
+    <section id="perfil" class="page">
+
+        <div class="section-title">
+            <h2>Meu perfil</h2>
+        </div>
+
+        <div class="info-card">
+            <h3>🐾 PetCare AI</h3>
+            <p>Sua plataforma inteligente para organizar os cuidados com seus animais.</p>
+            <p>Versão inicial 1.0</p>
+        </div>
+
+    </section>
+
+</main>
+
+<nav>
+    <button class="active" onclick="showPage('inicio',this)">
+        <span>🏠</span>Início
+    </button>
+
+    <button onclick="showPage('animais',this)">
+        <span>🐶</span>Animais
+    </button>
+
+    <button onclick="showPage('vacinas',this)">
+        <span>💉</span>Vacinas
+    </button>
+
+    <button onclick="showPage('consultas',this)">
+        <span>🩺</span>Consultas
+    </button>
+
+    <button onclick="showPage('perfil',this)">
+        <span>👤</span>Perfil
+    </button>
+</nav>
+
+<script>
+let pets = JSON.parse(localStorage.getItem("petcarePets") || "[]");
+
+function showPage(page, button) {
+    document.querySelectorAll(".page").forEach(p => {
+        p.classList.remove("active");
+    });
+
+    document.getElementById(page).classList.add("active");
+
+    document.querySelectorAll("nav button").forEach(b => {
+        b.classList.remove("active");
+    });
+
+    if (button) {
+        button.classList.add("active");
+    } else {
+        document.querySelectorAll("nav button").forEach(b => {
+            if (b.textContent.includes("Início")) {
+                b.classList.add("active");
+            }
+        });
+    }
+}
+
+function savePets() {
+    localStorage.setItem("petcarePets", JSON.stringify(pets));
+    renderPets();
+}
+
+document.getElementById("petForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const pet = {
+        id: Date.now(),
+        name: document.getElementById("petName").value.trim(),
+        type: document.getElementById("petType").value,
+        breed: document.getElementById("petBreed").value.trim(),
+        birth: document.getElementById("petBirth").value,
+        weight: document.getElementById("petWeight").value
+    };
+
+    if (!pet.name || !pet.type) {
+        alert("Preencha o nome e a espécie do animal.");
+        return;
+    }
+
+    pets.push(pet);
+    savePets();
+    this.reset();
+
+    showPage("inicio");
+    alert("Animal cadastrado com sucesso!");
+});
+
+function renderPets() {
+    const list = document.getElementById("petList");
+    const home = document.getElementById("homePets");
+
+    list.innerHTML = "";
+    home.innerHTML = "";
+
+    document.getElementById("totalPets").textContent = pets.length;
+    document.getElementById("totalVaccines").textContent = "0";
+
+    if (pets.length === 0) {
+        list.innerHTML = '<div class="empty">Nenhum animal cadastrado ainda.</div>';
+        home.innerHTML = '<div class="empty">Adicione seu primeiro animal para começar!</div>';
+        return;
+    }
+
+    pets.forEach(pet => {
+        const emoji = pet.type === "Gato" ? "🐱" : "🐶";
+
+        const card = `
+            <div class="pet-card">
+                <div class="pet-avatar">${emoji}</div>
+                <div class="pet-details">
+                    <h3>${escapeHTML(pet.name)}</h3>
+                    <p>${escapeHTML(pet.type)} · ${escapeHTML(pet.breed || "Raça não informada")}</p>
+                    <p>${pet.weight ? escapeHTML(pet.weight) + " kg" : "Peso não informado"}</p>
+                </div>
+                <button onclick="deletePet(${pet.id})" aria-label="Excluir animal">🗑️</button>
+            </div>
+        `;
+
+        list.innerHTML += card;
+        home.innerHTML += card;
+    });
+}
+
+function deletePet(id) {
+    if (confirm("Deseja realmente excluir este animal?")) {
+        pets = pets.filter(pet => pet.id !== id);
+        savePets();
+    }
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[char];
+    });
+}
+
+renderPets();
+</script>
+
+<footer>
+    PetCare AI © 2026 · Cuidado e carinho para seu pet.
+</footer>
 
 </body>
 </html>
