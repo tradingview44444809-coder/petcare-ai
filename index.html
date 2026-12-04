@@ -3,535 +3,372 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#087e72">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087f8c">
 <title>PetCare AI</title>
-
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: #f3f7f6;
-    color: #203331;
-    padding-bottom: 85px;
-}
-
-header {
-    background: #087e72;
-    color: white;
-    padding: 25px 20px 30px;
-    border-radius: 0 0 25px 25px;
-}
-
-.top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.logo {
-    font-size: 23px;
-    font-weight: bold;
-}
-
-.welcome {
-    margin-top: 25px;
-}
-
-.welcome h1 {
-    font-size: 25px;
-    margin-bottom: 8px;
-}
-
-.welcome p {
-    font-size: 14px;
-    opacity: .9;
-}
-
-.container {
-    padding: 20px;
-    max-width: 650px;
-    margin: auto;
-}
-
-.section-title {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 22px 0 14px;
-}
-
-.section-title h2 {
-    font-size: 19px;
-}
-
-button {
-    cursor: pointer;
-    border: none;
-    font-family: inherit;
-}
-
-.add-button {
-    background: #087e72;
-    color: white;
-    padding: 11px 15px;
-    border-radius: 12px;
-    font-weight: bold;
-}
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    margin-top: 20px;
-}
-
-.stat-card {
-    background: white;
-    padding: 17px;
-    border-radius: 16px;
-    box-shadow: 0 3px 12px #00000008;
-}
-
-.stat-card span {
-    font-size: 25px;
-}
-
-.stat-card h3 {
-    font-size: 23px;
-    margin: 8px 0 4px;
-    color: #087e72;
-}
-
-.stat-card p {
-    color: #74817f;
-    font-size: 13px;
-}
-
-.pet-card, .info-card {
-    background: white;
-    border-radius: 16px;
-    padding: 17px;
-    margin-bottom: 12px;
-    box-shadow: 0 3px 12px #00000008;
-}
-
-.pet-card {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
-
-.pet-avatar {
-    width: 58px;
-    height: 58px;
-    border-radius: 16px;
-    background: #e1f4ef;
-    display: grid;
-    place-items: center;
-    font-size: 30px;
-}
-
-.pet-details {
-    flex: 1;
-}
-
-.pet-details h3 {
-    margin-bottom: 5px;
-}
-
-.pet-details p, .info-card p {
-    font-size: 13px;
-    color: #74817f;
-    line-height: 1.6;
-}
-
-.info-card h3 {
-    font-size: 15px;
-    margin-bottom: 7px;
-}
-
-.empty {
-    background: white;
-    padding: 22px;
-    text-align: center;
-    border-radius: 15px;
-    color: #74817f;
-    font-size: 14px;
-}
-
-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    background: white;
-    display: flex;
-    justify-content: space-around;
-    padding: 12px 4px;
-    box-shadow: 0 -3px 15px #0000000d;
-}
-
-nav button {
-    background: none;
-    color: #71807d;
-    font-size: 11px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-}
-
-nav button span {
-    font-size: 21px;
-}
-
-nav button.active {
-    color: #087e72;
-    font-weight: bold;
-}
-
-.page {
-    display: none;
-}
-
-.page.active {
-    display: block;
-}
-
-form {
-    background: white;
-    padding: 20px;
-    border-radius: 16px;
-}
-
-form input, form select {
-    width: 100%;
-    padding: 13px;
-    margin: 9px 0 15px;
-    border: 1px solid #dce5e2;
-    border-radius: 10px;
-    font-size: 15px;
-    background: white;
-}
-
-form label {
-    font-size: 13px;
-    font-weight: bold;
-}
-
-form button {
-    width: 100%;
-    padding: 14px;
-    border-radius: 10px;
-    background: #087e72;
-    color: white;
-    font-weight: bold;
-}
-
-.hidden {
-    display: none;
-}
-
-footer {
-    text-align: center;
-    color: #9aa5a2;
-    font-size: 11px;
-    padding: 25px;
-}
-
+:root{--p:#087f8c;--d:#07545c;--l:#e9f8f7;--bg:#f3f7f8;--t:#19383d;--m:#71858a;--b:#e1ebed;--red:#c94444}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--t)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{background:linear-gradient(135deg,var(--p),var(--d));color:white;padding:22px 17px;border-radius:0 0 23px 23px}
+.head{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold}.sub{font-size:12px;opacity:.85;margin-top:5px}
+.avatar{font-size:25px;background:#ffffff25;padding:10px;border-radius:50%}
+main{max-width:850px;margin:auto;padding:17px 13px 100px}
+.page{display:none}.page.active{display:block}
+h2{font-size:21px;margin:8px 0}.subtitle{font-size:13px;color:var(--m);margin-bottom:17px}
+h3{font-size:16px}
+.card{background:white;border:1px solid var(--b);border-radius:15px;padding:15px;margin-bottom:13px}
+.hero{background:var(--l);border:0;padding:19px}
+.hero h2{color:var(--d)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:13px 0}
+.stat{background:white;border:1px solid var(--b);padding:13px;border-radius:13px}
+.stat strong{display:block;font-size:24px;color:var(--p)}
+.stat span{font-size:12px;color:var(--m)}
+.btn{background:var(--p);color:white;border:0;border-radius:10px;padding:11px 14px;font-weight:bold}
+.btn.secondary{background:var(--l);color:var(--d)}
+.btn.danger{background:#fff0f0;color:var(--red)}
+.btn.small{padding:7px 10px;font-size:12px}
+.btn.full{width:100%;margin:7px 0}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid var(--b);border-radius:9px;background:white;color:var(--t)}
+.field textarea{min-height:70px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:17px 0 11px}
+.section-title h3{margin:0}
+.pet{display:flex;gap:12px;align-items:center}
+.pet-icon{width:49px;height:49px;background:var(--l);border-radius:13px;display:grid;place-items:center;font-size:26px}
+.pet-info{flex:1;min-width:0}.pet-info small{display:block;color:var(--m);margin-top:4px}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.item{padding:12px 0;border-bottom:1px solid var(--b)}
+.item:last-child{border:0}
+.item small{display:block;color:var(--m);margin-top:4px}
+.empty{text-align:center;color:var(--m);padding:22px}
+.pill{background:var(--l);color:var(--d);padding:5px 9px;border-radius:20px;font-size:11px}
+.hidden{display:none!important}
+.notice{background:#fff8e7;color:#775b19;padding:11px;border-radius:9px;font-size:12px}
+hr{border:0;border-top:1px solid var(--b);margin:16px 0}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--b);display:flex;justify-content:space-around;padding:9px 2px calc(9px + env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;background:none;color:var(--m);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px}
+nav button span{font-size:20px}
+nav button.active{color:var(--p);font-weight:bold}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
-
 <header>
-    <div class="top">
-        <div class="logo">🐾 PetCare AI</div>
-        <div>💚</div>
-    </div>
-
-    <div class="welcome">
-        <h1>Olá, seja bem-vindo!</h1>
-        <p>Cuide melhor de quem faz parte da sua família.</p>
-    </div>
+<div class="head">
+<div><div class="logo">🐾 PetCare AI</div><div class="sub">Cuidado inteligente para seu melhor amigo</div></div>
+<div class="avatar">🐶</div>
+</div>
 </header>
 
-<main class="container">
+<main>
 
-    <section id="inicio" class="page active">
+<section class="page active" id="home">
+<div class="card hero">
+<h2>Olá! Bem-vindo ao PetCare AI 👋</h2>
+<p>Organize a saúde e os cuidados dos seus animais em um só lugar.</p>
+<button class="btn" onclick="openPetForm()">＋ Cadastrar animal</button>
+</div>
+<div class="stats">
+<div class="stat"><strong id="totalPets">0</strong><span>Animais cadastrados</span></div>
+<div class="stat"><strong id="totalVaccines">0</strong><span>Vacinas registradas</span></div>
+<div class="stat"><strong id="totalAppointments">0</strong><span>Consultas registradas</span></div>
+<div class="stat"><strong id="totalRecords">0</strong><span>Registros de saúde</span></div>
+</div>
+<div class="section-title"><h3>Meus animais</h3><button class="btn small secondary" onclick="showPage('animals')">Ver todos</button></div>
+<div id="homePets"></div>
+<div class="section-title"><h3>Próximos cuidados</h3></div>
+<div class="card" id="reminders"></div>
+</section>
 
-        <div class="stats">
-            <div class="stat-card">
-                <span>🐶</span>
-                <h3 id="totalPets">0</h3>
-                <p>Meus animais</p>
-            </div>
+<section class="page" id="animals">
+<h2>🐾 Meus animais</h2>
+<p class="subtitle">Cadastre e gerencie o perfil completo de cada animal.</p>
+<button class="btn full" onclick="openPetForm()">＋ Adicionar animal</button>
+<div id="petList"></div>
+<div class="card hidden" id="petFormCard">
+<div class="section-title"><h3 id="petFormTitle">Perfil do animal</h3><button class="btn small secondary" onclick="closePetForm()">Fechar</button></div>
+<form id="petForm">
+<input type="hidden" id="petId">
+<h3>1. Identificação</h3>
+<div class="field"><label>Nome do animal *</label><input id="petName" required></div>
+<div class="grid">
+<div class="field"><label>Espécie *</label><select id="petSpecies" required><option value="">Selecione</option><option>Cachorro</option><option>Gato</option><option>Coelho</option><option>Passarinho</option><option>Peixe</option><option>Hamster</option><option>Réptil</option><option>Outro</option></select></div>
+<div class="field"><label>Raça</label><input id="petBreed"></div>
+<div class="field"><label>Sexo</label><select id="petSex"><option value="">Não informado</option><option>Macho</option><option>Fêmea</option></select></div>
+<div class="field"><label>Nascimento</label><input id="petBirth" type="date"></div>
+<div class="field"><label>Cor / pelagem</label><input id="petColor"></div>
+<div class="field"><label>Peso (kg)</label><input id="petWeight" type="number" min="0" step=".01"></div>
+<div class="field"><label>Porte</label><select id="petSize"><option value="">Não informado</option><option>Pequeno</option><option>Médio</option><option>Grande</option><option>Gigante</option></select></div>
+<div class="field"><label>Data de adoção</label><input id="petAdoption" type="date"></div>
+</div>
+<hr><h3>2. Identificação e comportamento</h3>
+<div class="grid">
+<div class="field"><label>Microchip</label><input id="petChip"></div>
+<div class="field"><label>Castração</label><select id="petNeutered"><option value="">Não informado</option><option>Sim</option><option>Não</option></select></div>
+<div class="field"><label>Temperamento</label><select id="petTemper"><option value="">Não informado</option><option>Calmo</option><option>Brincalhão</option><option>Agitado</option><option>Medroso</option><option>Sociável</option></select></div>
+<div class="field"><label>Atividade física</label><select id="petActivity"><option value="">Não informado</option><option>Baixa</option><option>Moderada</option><option>Alta</option></select></div>
+</div>
+<hr><h3>3. Histórico de saúde</h3>
+<div class="field"><label>Alergias</label><textarea id="petAllergies"></textarea></div>
+<div class="field"><label>Doenças ou condições existentes</label><textarea id="petDiseases"></textarea></div>
+<div class="field"><label>Medicamentos em uso</label><textarea id="petMedicines"></textarea></div>
+<div class="field"><label>Cirurgias anteriores</label><textarea id="petSurgeries"></textarea></div>
+<div class="field"><label>Tipo sanguíneo (se conhecido)</label><input id="petBlood"></div>
+<div class="field"><label>Observações de saúde</label><textarea id="petHealthNotes"></textarea></div>
+<hr><h3>4. Alimentação e rotina</h3>
+<div class="grid">
+<div class="field"><label>Tipo de alimentação</label><select id="petFoodType"><option value="">Selecione</option><option>Ração seca</option><option>Ração úmida</option><option>Alimentação natural</option><option>Mista</option><option>Outra</option></select></div>
+<div class="field"><label>Quantidade diária</label><input id="petFoodAmount" placeholder="Ex.: 200 g"></div>
+<div class="field"><label>Refeições por dia</label><select id="petMeals"><option value="">Selecione</option><option>1</option><option>2</option><option>3</option><option>4 ou mais</option></select></div>
+<div class="field"><label>Rotina de exercícios</label><input id="petExercise"></div>
+</div>
+<div class="field"><label>Preferências e restrições alimentares</label><textarea id="petFoodNotes"></textarea></div>
+<hr><h3>5. Dados do responsável</h3>
+<div class="grid">
+<div class="field"><label>Nome do responsável</label><input id="petOwner"></div>
+<div class="field"><label>Telefone</label><input id="petPhone" type="tel"></div>
+<div class="field"><label>E-mail</label><input id="petEmail" type="email"></div>
+<div class="field"><label>Endereço</label><input id="petAddress"></div>
+</div>
+<hr><h3>6. Veterinário</h3>
+<div class="grid">
+<div class="field"><label>Nome da clínica</label><input id="petClinic"></div>
+<div class="field"><label>Nome do veterinário</label><input id="petVet"></div>
+<div class="field"><label>Telefone da clínica</label><input id="petVetPhone"></div>
+<div class="field"><label>CRMV (se conhecido)</label><input id="petCrmv"></div>
+</div>
+<div class="field"><label>Observações adicionais</label><textarea id="petNotes"></textarea></div>
+<button class="btn full" type="submit">Salvar perfil do animal</button>
+</form>
+</div>
+</section>
 
-            <div class="stat-card">
-                <span>💉</span>
-                <h3 id="totalVaccines">0</h3>
-                <p>Vacinas cadastradas</p>
-            </div>
-        </div>
+<section class="page" id="vaccines">
+<h2>💉 Vacinas</h2><p class="subtitle">Controle o histórico e as próximas datas de vacinação.</p>
+<div class="card">
+<form id="vaccineForm">
+<div class="field"><label>Animal *</label><select id="vPet" required></select></div>
+<div class="field"><label>Nome da vacina *</label><input id="vName" required placeholder="Nome da vacina"></div>
+<div class="grid">
+<div class="field"><label>Data da aplicação</label><input id="vDate" type="date"></div>
+<div class="field"><label>Próxima dose</label><input id="vNext" type="date"></div>
+</div>
+<div class="field"><label>Veterinário / clínica</label><input id="vVet"></div>
+<div class="field"><label>Lote ou observações</label><textarea id="vNotes"></textarea></div>
+<button class="btn full">Registrar vacina</button>
+</form>
+</div>
+<div class="card"><h3>Histórico de vacinação</h3><div id="vaccineList"></div></div>
+</section>
 
-        <div class="section-title">
-            <h2>Meus animais</h2>
-            <button class="add-button" onclick="showPage('animais')">
-                + Adicionar
-            </button>
-        </div>
+<section class="page" id="appointments">
+<h2>🩺 Consultas</h2><p class="subtitle">Organize consultas e compromissos veterinários.</p>
+<div class="card">
+<form id="appointmentForm">
+<div class="field"><label>Animal *</label><select id="aPet" required></select></div>
+<div class="field"><label>Tipo de consulta *</label><select id="aType" required><option value="">Selecione</option><option>Consulta de rotina</option><option>Emergência</option><option>Vacinação</option><option>Exames</option><option>Retorno</option><option>Cirurgia</option><option>Outro</option></select></div>
+<div class="grid">
+<div class="field"><label>Data *</label><input id="aDate" type="date" required></div>
+<div class="field"><label>Horário</label><input id="aTime" type="time"></div>
+</div>
+<div class="field"><label>Veterinário / clínica</label><input id="aVet"></div>
+<div class="field"><label>Endereço</label><input id="aAddress"></div>
+<div class="field"><label>Motivo da consulta</label><textarea id="aReason"></textarea></div>
+<div class="field"><label>Observações</label><textarea id="aNotes"></textarea></div>
+<button class="btn full">Salvar consulta</button>
+</form>
+</div>
+<div class="card"><h3>Minhas consultas</h3><div id="appointmentList"></div></div>
+</section>
 
-        <div id="homePets"></div>
+<section class="page" id="records">
+<h2>📋 Histórico de saúde</h2><p class="subtitle">Registre exames, sintomas, tratamentos e outros acontecimentos.</p>
+<div class="card">
+<form id="recordForm">
+<div class="field"><label>Animal *</label><select id="rPet" required></select></div>
+<div class="field"><label>Tipo de registro *</label><select id="rType" required><option value="">Selecione</option><option>Exame</option><option>Sintoma</option><option>Tratamento</option><option>Cirurgia</option><option>Internação</option><option>Medicação</option><option>Outro</option></select></div>
+<div class="field"><label>Data</label><input id="rDate" type="date"></div>
+<div class="field"><label>Título *</label><input id="rTitle" required placeholder="Ex.: Exame de sangue"></div>
+<div class="field"><label>Descrição e resultado</label><textarea id="rDescription"></textarea></div>
+<div class="field"><label>Arquivo ou documento (nome/referência)</label><input id="rFile" placeholder="Ex.: exame-de-sangue.pdf"></div>
+<button class="btn full">Salvar registro</button>
+</form>
+</div>
+<div class="card"><h3>Histórico registrado</h3><div id="recordList"></div></div>
+</section>
 
-        <div class="section-title">
-            <h2>Próximos cuidados</h2>
-        </div>
+<section class="page" id="assistant">
+<h2>🤖 Assistente PetCare AI</h2>
+<p class="subtitle">Orientações gerais para cuidar melhor do seu animal.</p>
+<div class="card">
+<h3>Como posso ajudar?</h3>
+<p>Escolha um assunto para receber orientações gerais.</p>
+<div class="actions">
+<button class="btn secondary" onclick="ask('Quais cuidados básicos meu animal precisa?')">Cuidados básicos</button>
+<button class="btn secondary" onclick="ask('Como organizar a vacinação?')">Vacinação</button>
+<button class="btn secondary" onclick="ask('Como cuidar da alimentação?')">Alimentação</button>
+<button class="btn secondary" onclick="ask('Quais sinais indicam que preciso procurar um veterinário?')">Sinais de alerta</button>
+</div>
+<div class="field" style="margin-top:16px"><label>Sua pergunta</label><textarea id="question" placeholder="Escreva sua dúvida..."></textarea></div>
+<button class="btn full" onclick="ask(document.getElementById('question').value)">Enviar pergunta</button>
+<div class="card hidden" id="answer" style="margin-top:14px"></div>
+<div class="notice">Este assistente oferece informações gerais. Não substitui a avaliação de um médico-veterinário. Em caso de emergência, procure atendimento veterinário imediatamente.</div>
+</div>
+</section>
 
-        <div class="info-card">
-            <h3>📅 Organização da saúde</h3>
-            <p>Cadastre seus animais e acompanhe suas vacinas e consultas veterinárias em um só lugar.</p>
-        </div>
-
-        <div class="info-card">
-            <h3>🤖 Assistente PetCare AI</h3>
-            <p>Em breve, você poderá conversar com nosso assistente inteligente sobre os cuidados com seu animal.</p>
-        </div>
-
-    </section>
-
-    <section id="animais" class="page">
-
-        <div class="section-title">
-            <h2>Cadastro de animais</h2>
-        </div>
-
-        <form id="petForm">
-
-            <label>Nome do animal</label>
-            <input id="petName" type="text" placeholder="Ex.: Max" required>
-
-            <label>Espécie</label>
-            <select id="petType" required>
-                <option value="">Selecione</option>
-                <option value="Cachorro">Cachorro</option>
-                <option value="Gato">Gato</option>
-                <option value="Outro">Outro</option>
-            </select>
-
-            <label>Raça</label>
-            <input id="petBreed" type="text" placeholder="Ex.: Labrador">
-
-            <label>Data de nascimento</label>
-            <input id="petBirth" type="date">
-
-            <label>Peso (kg)</label>
-            <input id="petWeight" type="number" step="0.1" placeholder="Ex.: 8.5">
-
-            <button type="submit">Salvar animal</button>
-        </form>
-
-        <div class="section-title">
-            <h2>Animais cadastrados</h2>
-        </div>
-
-        <div id="petList"></div>
-
-    </section>
-
-    <section id="vacinas" class="page">
-
-        <div class="section-title">
-            <h2>Vacinação</h2>
-        </div>
-
-        <div class="info-card">
-            <h3>💉 Controle de vacinas</h3>
-            <p>Organize as vacinas de cada animal e acompanhe as datas de aplicação e reforço.</p>
-        </div>
-
-        <div class="empty">
-            O cadastro de vacinas será nossa próxima funcionalidade.
-        </div>
-
-    </section>
-
-    <section id="consultas" class="page">
-
-        <div class="section-title">
-            <h2>Consultas veterinárias</h2>
-        </div>
-
-        <div class="info-card">
-            <h3>🩺 Histórico veterinário</h3>
-            <p>Em breve, você poderá registrar consultas, tratamentos e compromissos veterinários.</p>
-        </div>
-
-        <div class="empty">
-            Nenhuma consulta cadastrada.
-        </div>
-
-    </section>
-
-    <section id="perfil" class="page">
-
-        <div class="section-title">
-            <h2>Meu perfil</h2>
-        </div>
-
-        <div class="info-card">
-            <h3>🐾 PetCare AI</h3>
-            <p>Sua plataforma inteligente para organizar os cuidados com seus animais.</p>
-            <p>Versão inicial 1.0</p>
-        </div>
-
-    </section>
+<section class="page" id="profile">
+<h2>⚙️ Minha conta</h2>
+<p class="subtitle">Configurações e informações do aplicativo.</p>
+<div class="card">
+<h3>PetCare AI</h3>
+<p>Versão 2.0</p>
+<p>Seu espaço para organizar os cuidados dos seus animais.</p>
+</div>
+<div class="card">
+<h3>Privacidade e armazenamento</h3>
+<p>Os dados desta versão são armazenados no navegador deste dispositivo.</p>
+<p>Não há ainda conta de usuário nem sincronização entre dispositivos.</p>
+<button class="btn danger full" onclick="clearAll()">Apagar todos os dados</button>
+</div>
+</section>
 
 </main>
 
 <nav>
-    <button class="active" onclick="showPage('inicio',this)">
-        <span>🏠</span>Início
-    </button>
-
-    <button onclick="showPage('animais',this)">
-        <span>🐶</span>Animais
-    </button>
-
-    <button onclick="showPage('vacinas',this)">
-        <span>💉</span>Vacinas
-    </button>
-
-    <button onclick="showPage('consultas',this)">
-        <span>🩺</span>Consultas
-    </button>
-
-    <button onclick="showPage('perfil',this)">
-        <span>👤</span>Perfil
-    </button>
+<button class="active" data-page="home" onclick="showPage('home')"><span>🏠</span>Início</button>
+<button data-page="animals" onclick="showPage('animals')"><span>🐾</span>Animais</button>
+<button data-page="vaccines" onclick="showPage('vaccines')"><span>💉</span>Vacinas</button>
+<button data-page="appointments" onclick="showPage('appointments')"><span>🩺</span>Consultas</button>
+<button data-page="records" onclick="showPage('records')"><span>📋</span>Saúde</button>
+<button data-page="assistant" onclick="showPage('assistant')"><span>🤖</span>IA</button>
+<button data-page="profile" onclick="showPage('profile')"><span>⚙️</span>Perfil</button>
 </nav>
 
 <script>
-let pets = JSON.parse(localStorage.getItem("petcarePets") || "[]");
-
-function showPage(page, button) {
-    document.querySelectorAll(".page").forEach(p => {
-        p.classList.remove("active");
-    });
-
-    document.getElementById(page).classList.add("active");
-
-    document.querySelectorAll("nav button").forEach(b => {
-        b.classList.remove("active");
-    });
-
-    if (button) {
-        button.classList.add("active");
-    } else {
-        document.querySelectorAll("nav button").forEach(b => {
-            if (b.textContent.includes("Início")) {
-                b.classList.add("active");
-            }
-        });
-    }
+const $=id=>document.getElementById(id);
+const fields={
+pet:['petName','petSpecies','petBreed','petSex','petBirth','petColor','petWeight','petSize','petAdoption','petChip','petNeutered','petTemper','petActivity','petAllergies','petDiseases','petMedicines','petSurgeries','petBlood','petHealthNotes','petFoodType','petFoodAmount','petMeals','petExercise','petFoodNotes','petOwner','petPhone','petEmail','petAddress','petClinic','petVet','petVetPhone','petCrmv','petNotes']
+};
+let pets=[],vaccines=[],appointments=[],records=[];
+function load(){
+try{
+pets=JSON.parse(localStorage.getItem('pc_pets')||'[]');
+vaccines=JSON.parse(localStorage.getItem('pc_vaccines')||'[]');
+appointments=JSON.parse(localStorage.getItem('pc_appointments')||'[]');
+records=JSON.parse(localStorage.getItem('pc_records')||'[]');
+}catch(e){pets=[];vaccines=[];appointments=[];records=[]}
 }
-
-function savePets() {
-    localStorage.setItem("petcarePets", JSON.stringify(pets));
-    renderPets();
+function save(){
+localStorage.setItem('pc_pets',JSON.stringify(pets));
+localStorage.setItem('pc_vaccines',JSON.stringify(vaccines));
+localStorage.setItem('pc_appointments',JSON.stringify(appointments));
+localStorage.setItem('pc_records',JSON.stringify(records));
 }
-
-document.getElementById("petForm").addEventListener("submit", function(e) {
-    e.preventDefault();
-
-    const pet = {
-        id: Date.now(),
-        name: document.getElementById("petName").value.trim(),
-        type: document.getElementById("petType").value,
-        breed: document.getElementById("petBreed").value.trim(),
-        birth: document.getElementById("petBirth").value,
-        weight: document.getElementById("petWeight").value
-    };
-
-    if (!pet.name || !pet.type) {
-        alert("Preencha o nome e a espécie do animal.");
-        return;
-    }
-
-    pets.push(pet);
-    savePets();
-    this.reset();
-
-    showPage("inicio");
-    alert("Animal cadastrado com sucesso!");
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+render();
+window.scrollTo(0,0);
+}
+function openPetForm(pet){
+$('petForm').reset();
+$('petId').value=pet?.id||'';
+$('petFormTitle').textContent=pet?'Editar perfil':'Novo perfil do animal';
+if(pet)fields.pet.forEach(k=>$(k).value=pet[k]??'');
+$('petFormCard').classList.remove('hidden');
+$('petFormCard').scrollIntoView({behavior:'smooth'});
+}
+function closePetForm(){$('petFormCard').classList.add('hidden')}
+$('petForm').addEventListener('submit',e=>{
+e.preventDefault();
+const id=$('petId').value||String(Date.now());
+const data={id};
+fields.pet.forEach(k=>data[k]=$(k).value.trim());
+const i=pets.findIndex(p=>p.id===id);
+if(i>=0)pets[i]=data;else pets.push(data);
+save();closePetForm();render();
+alert('Perfil do animal salvo com sucesso!');
 });
-
-function renderPets() {
-    const list = document.getElementById("petList");
-    const home = document.getElementById("homePets");
-
-    list.innerHTML = "";
-    home.innerHTML = "";
-
-    document.getElementById("totalPets").textContent = pets.length;
-    document.getElementById("totalVaccines").textContent = "0";
-
-    if (pets.length === 0) {
-        list.innerHTML = '<div class="empty">Nenhum animal cadastrado ainda.</div>';
-        home.innerHTML = '<div class="empty">Adicione seu primeiro animal para começar!</div>';
-        return;
-    }
-
-    pets.forEach(pet => {
-        const emoji = pet.type === "Gato" ? "🐱" : "🐶";
-
-        const card = `
-            <div class="pet-card">
-                <div class="pet-avatar">${emoji}</div>
-                <div class="pet-details">
-                    <h3>${escapeHTML(pet.name)}</h3>
-                    <p>${escapeHTML(pet.type)} · ${escapeHTML(pet.breed || "Raça não informada")}</p>
-                    <p>${pet.weight ? escapeHTML(pet.weight) + " kg" : "Peso não informado"}</p>
-                </div>
-                <button onclick="deletePet(${pet.id})" aria-label="Excluir animal">🗑️</button>
-            </div>
-        `;
-
-        list.innerHTML += card;
-        home.innerHTML += card;
-    });
+function deletePet(id){
+if(!confirm('Deseja excluir este animal e seus registros?'))return;
+pets=pets.filter(p=>p.id!==id);
+vaccines=vaccines.filter(x=>x.pet!==id);
+appointments=appointments.filter(x=>x.pet!==id);
+records=records.filter(x=>x.pet!==id);
+save();render();
 }
-
-function deletePet(id) {
-    if (confirm("Deseja realmente excluir este animal?")) {
-        pets = pets.filter(pet => pet.id !== id);
-        savePets();
-    }
+function petName(id){return pets.find(p=>p.id===id)?.petName||'Animal removido'}
+function petOptions(id){
+$(id).innerHTML='<option value="">Selecione o animal</option>'+pets.map(p=>`<option value="${esc(p.id)}">${esc(p.petName)}</option>`).join('');
 }
-
-function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, function(char) {
-        return {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        }[char];
-    });
+function renderPets(){
+const html=pets.map(p=>`<div class="card"><div class="pet"><div class="pet-icon">${p.petSpecies==='Gato'?'🐱':p.petSpecies==='Passarinho'?'🐦':'🐶'}</div><div class="pet-info"><strong>${esc(p.petName)}</strong><small>${esc(p.petSpecies)} · ${esc(p.petBreed||'Raça não informada')}</small><small>Peso: ${esc(p.petWeight||'Não informado')} kg</small></div></div><div class="actions"><button class="btn small secondary" onclick="openPetForm(pets.find(x=>x.id==='${p.id}'))">Editar</button><button class="btn small danger" onclick="deletePet('${p.id}')">Excluir</button></div></div>`).join('');
+$('petList').innerHTML=html||'<div class="card empty">🐾<br>Nenhum animal cadastrado.</div>';
+$('homePets').innerHTML=pets.slice(0,3).map(p=>`<div class="card pet"><div class="pet-icon">🐾</div><div class="pet-info"><strong>${esc(p.petName)}</strong><small>${esc(p.petSpecies)} · ${esc(p.petBreed||'Raça não informada')}</small></div></div>`).join('')||'<div class="card empty">Cadastre seu primeiro animal para começar.</div>';
 }
-
+function list(items,id,type){
+$(id).innerHTML=items.length?items.slice().reverse().map(x=>`<div class="item"><strong>${esc(x.title)}</strong><small>${esc(petName(x.pet))} · ${esc(x.date||'Data não informada')}</small>${x.detail?`<p>${esc(x.detail)}</p>`:''}<button class="btn small danger" onclick="removeItem('${type}','${x.id}')">Excluir</button></div>`).join(''):'<div class="empty">Nenhum registro encontrado.</div>';
+}
+function removeItem(type,id){
+if(!confirm('Excluir este registro?'))return;
+if(type==='v')vaccines=vaccines.filter(x=>x.id!==id);
+if(type==='a')appointments=appointments.filter(x=>x.id!==id);
+if(type==='r')records=records.filter(x=>x.id!==id);
+save();render();
+}
+$('vaccineForm').addEventListener('submit',e=>{
+e.preventDefault();
+vaccines.push({id:String(Date.now()),pet:$('vPet').value,title:$('vName').value,date:$('vDate').value,next:$('vNext').value,detail:$('vVet').value+' '+$('vNotes').value});
+save();e.target.reset();render();alert('Vacina registrada!');
+});
+$('appointmentForm').addEventListener('submit',e=>{
+e.preventDefault();
+appointments.push({id:String(Date.now()),pet:$('aPet').value,title:$('aType').value,date:$('aDate').value,detail:$('aTime').value+' · '+$('aVet').value+' · '+$('aReason').value+' · '+$('aNotes').value});
+save();e.target.reset();render();alert('Consulta registrada!');
+});
+$('recordForm').addEventListener('submit',e=>{
+e.preventDefault();
+records.push({id:String(Date.now()),pet:$('rPet').value,title:$('rTitle').value+' ('+$('rType').value+')',date:$('rDate').value,detail:$('rDescription').value+' '+$('rFile').value});
+save();e.target.reset();render();alert('Registro salvo!');
+});
+function render(){
+$('totalPets').textContent=pets.length;
+$('totalVaccines').textContent=vaccines.length;
+$('totalAppointments').textContent=appointments.length;
+$('totalRecords').textContent=records.length;
 renderPets();
+petOptions('vPet');petOptions('aPet');petOptions('rPet');
+list(vaccines,'vaccineList','v');
+list(appointments,'appointmentList','a');
+list(records,'recordList','r');
+const upcoming=[...vaccines.filter(x=>x.next),...appointments.filter(x=>x.date)].sort((a,b)=>(a.next||a.date).localeCompare(b.next||b.date));
+$('reminders').innerHTML=upcoming.length?upcoming.slice(0,5).map(x=>`<div class="item"><strong>${esc(x.title)}</strong><small>${esc(petName(x.pet))} · ${esc(x.next||x.date)}</small></div>`).join(''):'Nenhum cuidado agendado por enquanto.';
+}
+function ask(q){
+if(!q.trim()){alert('Digite sua pergunta.');return}
+const answer=$('answer');
+answer.classList.remove('hidden');
+const text=q.toLowerCase();
+let response='Posso ajudar com orientações gerais. Anote os sintomas, observe o comportamento do animal e converse com um médico-veterinário para receber recomendações adequadas.';
+if(text.includes('vacina'))response='Mantenha a carteira de vacinação atualizada e registre as datas de aplicação e reforço. O protocolo depende da espécie, idade, saúde e região. Peça ao veterinário um calendário individual.';
+else if(text.includes('alimenta'))response='Ofereça alimentação apropriada para a espécie, idade e condição de saúde. Mantenha água limpa disponível e evite oferecer alimentos potencialmente tóxicos. Consulte o veterinário sobre a quantidade ideal.';
+else if(text.includes('alerta')||text.includes('veterinário'))response='Dificuldade para respirar, convulsões, desmaio, sangramento intenso, suspeita de intoxicação ou dor forte exigem atendimento veterinário imediato.';
+else if(text.includes('cuidados'))response='Mantenha água fresca, alimentação adequada, higiene, atividade física compatível, ambiente seguro, vacinação e consultas preventivas.';
+answer.innerHTML='<strong>Orientação geral</strong><p>'+esc(response)+'</p><small>Esta resposta é informativa e não substitui um veterinário.</small>';
+}
+function clearAll(){
+if(!confirm('Tem certeza? Todos os dados deste navegador serão apagados.'))return;
+localStorage.removeItem('pc_pets');localStorage.removeItem('pc_vaccines');localStorage.removeItem('pc_appointments');localStorage.removeItem('pc_records');
+load();render();showPage('home');
+}
+load();render();
 </script>
-
-<footer>
-    PetCare AI © 2026 · Cuidado e carinho para seu pet.
-</footer>
-
 </body>
 </html>
