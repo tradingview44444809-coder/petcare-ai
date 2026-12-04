@@ -60,6 +60,32 @@ input:focus,select:focus,textarea:focus{outline:2px solid #087f7030;border-color
 .profile-top{display:flex;align-items:center;gap:14px;margin-bottom:18px}
 .profile-top img{width:90px;height:90px;object-fit:cover;border-radius:12px}
 .notice{background:#fff8e8;border:1px solid #f0dfb7;padding:12px;border-radius:9px;font-size:12px;line-height:1.5;color:#725b2a}
+ .vaccine-alerts{
+  background:white;
+  border:1px solid var(--b);
+  border-radius:13px;
+  padding:16px;
+  margin-bottom:18px;
+}
+.vaccine-alert{
+  padding:12px;
+  border-radius:9px;
+  margin-top:9px;
+  font-size:13px;
+  line-height:1.5;
+}
+.alert-overdue{
+  background:#fff0f0;
+  border-left:4px solid #c33d49;
+}
+.alert-soon{
+  background:#fff8e8;
+  border-left:4px solid #e5a323;
+}
+.alert-ok{
+  background:#eaf6f3;
+  border-left:4px solid #087f70;
+}
 footer{text-align:center;color:var(--m);font-size:11px;padding:20px}
 @media(max-width:650px){
  header{padding:13px 15px}
@@ -82,6 +108,16 @@ footer{text-align:center;color:var(--m);font-size:11px;padding:20px}
  <h1>Olá! Bem-vindo ao PetCare AI</h1>
  <p>Organize a saúde, a alimentação, os cuidados e a rotina dos seus animais em um só lugar.</p>
 </section>
+ </section>
+
+<section class="vaccine-alerts">
+  <h2>🔔 Lembretes de vacinação</h2>
+  <div id="vaccineAlerts">
+    <p class="sub">Carregando lembretes...</p>
+  </div>
+</section>
+
+<nav class="tabs">
 
 <section class="stats">
  <div class="stat"><strong id="countPets">0</strong><span>Animais</span></div>
@@ -478,6 +514,49 @@ function renderVaccines(){
  const el=document.getElementById("vaccineList");
  if(!db.vaccines.length){el.innerHTML='<div class="empty">Nenhuma vacina registrada.</div>';return;}
  el.innerHTML=db.vaccines.map(v=>`<div class="item-card"><div><strong>${esc(v.name)}</strong><p>${esc(petName(v.petId))} · Aplicação: ${esc(v.date||"Não informada")}</p><p>Próxima dose: ${esc(v.nextDate||"Não informada")}</p><button class="small del" onclick="removeEntry('vaccines','${v.id}')">Excluir</button></div></div>`).join("");
+}
+ function renderVaccineAlerts(){
+ const el=document.getElementById("vaccineAlerts");
+ if(!el)return;
+
+ const today=new Date();
+ today.setHours(0,0,0,0);
+
+ const alerts=db.vaccines
+  .filter(v=>v.nextDate)
+  .map(v=>{
+   const date=new Date(v.nextDate+"T00:00:00");
+   const days=Math.round((date-today)/86400000);
+   return {...v,days};
+  })
+  .filter(v=>v.days<=30)
+  .sort((a,b)=>a.days-b.days);
+
+ if(!alerts.length){
+  el.innerHTML='<div class="vaccine-alert alert-ok">✅ Nenhuma vacina atrasada ou próxima do vencimento.</div>';
+  return;
+ }
+
+ el.innerHTML=alerts.map(v=>{
+  let css="alert-soon";
+  let status="Próxima dose em "+v.days+" dia(s)";
+
+  if(v.days<0){
+   css="alert-overdue";
+   status="Vacina atrasada há "+Math.abs(v.days)+" dia(s)";
+  }else if(v.days===0){
+   status="Dose prevista para hoje";
+  }
+
+  return `
+   <div class="vaccine-alert ${css}">
+    <strong>${esc(v.name)}</strong><br>
+    Animal: ${esc(petName(v.petId))}<br>
+    Data prevista: ${esc(v.nextDate)}<br>
+    <strong>${status}</strong>
+   </div>
+  `;
+ }).join("");
 }
 function renderAppointments(){
  const el=document.getElementById("appointmentList");
