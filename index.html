@@ -372,7 +372,7 @@ function renderAll(){
  document.getElementById("countVaccines").textContent=db.vaccines.length;
  document.getElementById("countAppointments").textContent=db.appointments.length;
  document.getElementById("countRecords").textContent=db.records.length;
- renderPets();renderVaccines();renderAppointments();renderRecords();fillPetOptions();
+ renderPets();renderVaccines();renderAppointments();renderRecords();fillPetOptions();renderVaccineAlerts();
 }
 function petName(id){return db.pets.find(p=>p.id===id)?.name||"Animal removido";}
 function renderPets(){
